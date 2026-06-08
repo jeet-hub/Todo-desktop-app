@@ -8,7 +8,7 @@ A modern, floating sticky-note todo app for Windows, macOS, and Linux built with
 
 ```
 <p align="center">
-  <img src="./assets/1t.png" alt="Sticky Todo Desktop App" width="900">
+  https://github.com/jeet-hub/Todo-desktop-app/blob/main/assets/1.png
 </p>
 
 sticky-todo-electron/
