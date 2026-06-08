@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sticky Todo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- ── Title Bar (drag region) ── -->
+  <div class="title-bar" id="titleBar">
+    <div class="title-bar-left">
+      <div class="traffic-lights">
+        <button class="tl tl-red"    id="btnClose"    title="Hide to tray"></button>
+        <button class="tl tl-yellow" id="btnMinimize" title="Minimize"></button>
+        <button class="tl tl-green"  id="btnAlwaysTop" title="Toggle Always on Top"></button>
+      </div>
+      <span class="app-title">📌 My Tasks</span>
+    </div>
+    <div class="title-bar-right">
+      <button class="hdr-btn" id="themeToggle" title="Toggle theme">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Stats ── -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <span class="stat-num" id="totalCount">0</span>
+      <span class="stat-lbl">Total</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num pending" id="pendingCount">0</span>
+      <span class="stat-lbl">Pending</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num done" id="completedCount">0</span>
+      <span class="stat-lbl">Done</span>
+    </div>
+  </div>
+
+  <!-- ── Search ── -->
+  <div class="search-wrap">
+    <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <input id="searchInput" class="search-input" type="text" placeholder="Search tasks…"/>
+  </div>
+
+  <!-- ── Add Task ── -->
+  <div class="add-section">
+    <div class="add-row">
+      <input id="taskInput" class="task-input" type="text" placeholder="New task…" maxlength="120"/>
+      <button class="btn-add" id="addBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="meta-row">
+      <select id="prioritySelect" class="meta-sel">
+        <option value="medium">🟡 Medium</option>
+        <option value="high">🔴 High</option>
+        <option value="low">🟢 Low</option>
+      </select>
+      <input id="dueDateInput" class="meta-sel" type="date"/>
+    </div>
+  </div>
+
+  <!-- ── Filters ── -->
+  <div class="filter-bar">
+    <button class="f-btn active" data-filter="all">All</button>
+    <button class="f-btn" data-filter="active">Active</button>
+    <button class="f-btn" data-filter="completed">Done</button>
+    <button class="clear-btn" id="clearDone">Clear Done</button>
+  </div>
+
+  <!-- ── Task List ── -->
+  <div class="list-wrap">
+    <ul id="taskList" class="task-list"></ul>
+    <div id="emptyState" class="empty-state">
+      <div class="empty-ico">✨</div>
+      <p>All clear! Add a task above.</p>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
