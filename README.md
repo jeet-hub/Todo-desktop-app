@@ -7,6 +7,10 @@ A modern, floating sticky-note todo app for Windows, macOS, and Linux built with
 ## 📁 Project Structure
 
 ```
+<p align="center">
+  <img src="./assets/1t.png" alt="Sticky Todo Desktop App" width="900">
+</p>
+
 sticky-todo-electron/
 ├── main.js          ← Electron main process (window, tray, IPC)
 ├── preload.js       ← Secure bridge between main and renderer
